@@ -65,6 +65,7 @@ rattler = { workspace = true }
 rattler_conda_types = { workspace = true }
 rattler_digest = { workspace = true }
 rattler_environment_digest = { workspace = true }
+rattler_vfs = { workspace = true }
 rattler_lock = { workspace = true }
 rattler_networking = { workspace = true, default-features = false }
 rattler_repodata_gateway = { workspace = true }
@@ -78,6 +79,7 @@ serde_ignored = { workspace = true }
 serde_json = { workspace = true }
 shlex = { workspace = true }
 strsim = { workspace = true }
+sysinfo = { workspace = true }
 tabwriter = { workspace = true }
 temp-env = { workspace = true }
 tempfile = { workspace = true }
@@ -127,3 +129,6 @@ tracing-test = { workspace = true }
 
 [target."cfg(unix)".dependencies]
 libc = { workspace = true }
+
+[target."cfg(windows)".dependencies]
+windows-sys = { workspace = true }

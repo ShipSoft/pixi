@@ -94,6 +94,7 @@ rattler = { workspace = true, features = ["cli-tools", "indicatif"] }
 rattler_conda_types = { workspace = true }
 rattler_config = { workspace = true, features = ["edit"] }
 rattler_index = { workspace = true }
+rattler_vfs = { workspace = true }
 rattler_lock = { workspace = true }
 rattler_networking = { workspace = true, default-features = false }
 rattler_package_streaming = { workspace = true }
@@ -135,3 +136,6 @@ rattler_repodata_gateway = { workspace = true }
 
 [target."cfg(unix)".dependencies]
 libc = { workspace = true, default-features = false }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { workspace = true }
