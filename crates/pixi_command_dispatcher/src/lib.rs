@@ -63,6 +63,7 @@ mod instantiate_backend_key;
 mod instantiate_tool_env;
 pub mod keys;
 pub mod offline;
+pub mod package_cache;
 pub mod reporter;
 mod resolved_backend_command;
 mod solve_binary;

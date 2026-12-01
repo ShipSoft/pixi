@@ -2299,7 +2299,7 @@ impl<'p> UpdateContextBuilder<'p> {
         let project = self.project;
         let package_cache = match self.package_cache {
             Some(package_cache) => package_cache,
-            None => PackageCache::new(
+            None => pixi_command_dispatcher::package_cache::layered_package_cache(
                 project
                     .config()
                     .cache_dir_for(pixi_config::CacheKind::CondaPackages)?,

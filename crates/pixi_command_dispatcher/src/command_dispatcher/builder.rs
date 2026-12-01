@@ -35,7 +35,6 @@ use pixi_git::resolver::GitResolver;
 use pixi_glob::GlobHashCache;
 use pixi_path::{AbsPathBuf, AbsPresumedDirPathBuf};
 use pixi_url::resolver::UrlResolver;
-use rattler::package_cache::PackageCache;
 use rattler_conda_types::{ChannelConfig, GenericVirtualPackage, Subdir};
 use rattler_networking::LazyClient;
 use rattler_repodata_gateway::{
@@ -380,8 +379,9 @@ impl CommandDispatcherBuilder {
         );
 
         let download_client = self.download_client.unwrap_or_default();
-        let package_cache =
-            PackageCache::new(cache_dirs.resolve_with_env::<PackagesDir>(&env_snapshot));
+        let package_cache = crate::package_cache::layered_package_cache(
+            cache_dirs.resolve_with_env::<PackagesDir>(&env_snapshot),
+        );
         let offline = self.offline;
         let gateway = self.gateway.unwrap_or_else(|| {
             let mut builder = Gateway::builder()

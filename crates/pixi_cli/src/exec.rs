@@ -19,10 +19,7 @@ use pixi_utils::{
     EnvironmentHash, EnvironmentLock, reqwest::build_reqwest_clients,
     rlimit::try_increase_rlimit_to_sensible,
 };
-use rattler::{
-    install::{IndicatifReporter, Installer},
-    package_cache::PackageCache,
-};
+use rattler::install::{IndicatifReporter, Installer};
 use rattler_conda_types::{
     ChannelUrl, GenericVirtualPackage, MatchSpec, PackageName, PackageRecord, Subdir,
     referenced_virtual_packages,
@@ -339,7 +336,9 @@ pub async fn create_exec_prefix(
     // the offline exclusions itself rather than inheriting them.
     let excluded_candidates = exclusions_for_solve(
         config.offline(),
-        &PackageCache::new(cache_dir.join(pixi_consts::consts::CONDA_PACKAGE_CACHE_DIR)),
+        &pixi_command_dispatcher::package_cache::layered_package_cache(
+            cache_dir.join(pixi_consts::consts::CONDA_PACKAGE_CACHE_DIR),
+        ),
         repodata.iter().flat_map(|repo_data| repo_data.iter()),
     )
     .await
@@ -425,9 +424,11 @@ pub async fn create_exec_prefix(
                 .clear_when_done(true)
                 .finish(),
         )
-        .with_package_cache(PackageCache::new(
-            cache_dir.join(pixi_consts::consts::CONDA_PACKAGE_CACHE_DIR),
-        ));
+        .with_package_cache(
+            pixi_command_dispatcher::package_cache::layered_package_cache(
+                cache_dir.join(pixi_consts::consts::CONDA_PACKAGE_CACHE_DIR),
+            ),
+        );
     if reinstall_all {
         installer = installer.with_reinstall_packages(
             solved_records

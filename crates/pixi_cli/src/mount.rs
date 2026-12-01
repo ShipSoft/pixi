@@ -120,7 +120,7 @@ pub async fn execute(args: Args) -> miette::Result<()> {
         // and package cache — no solve needed.
         let lock_file_path = workspace.lock_file_path();
         let lock_file = rattler_lock::LockFile::from_path(&lock_file_path).into_diagnostic()?;
-        let package_cache = PackageCache::new(
+        let package_cache = pixi_command_dispatcher::package_cache::layered_package_cache(
             workspace
                 .config()
                 .cache_dir_for(pixi_config::CacheKind::CondaPackages)?,
